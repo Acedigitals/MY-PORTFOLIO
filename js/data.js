@@ -61,6 +61,53 @@ window.portfolioData = {
       differently: "Add backend synchronization, task editing, data export and import, custom accessible dialogs, automated browser tests, and potentially a more structured cache-versioning strategy.",
       screenshots: ["assets/task_manager_1.jpg", "assets/task_manager_2.jpg"]
     },
+    {
+      id: "sorting-visualizer",
+      title: "Sorting Visualizer",
+      summary: "An interactive visualizer that animates Bubble, Selection and Insertion sort step by step.",
+      status: "Live",
+      tech: ["HTML", "CSS", "JavaScript"],
+      liveUrl: "https://sorting-visualizer-app-sigma.vercel.app/",
+      githubUrl: "https://github.com/Acedigitals/sorting-visualizer",
+      problem: "Sorting algorithms can be difficult to follow from code alone. This project makes each comparison and movement visible.",
+      built: "Built an interactive visualizer for Bubble, Selection and Insertion sort, with custom number input, adjustable animation speed, a stop button, comparison counts and algorithm complexity information.",
+      decisions: "Used plain HTML, CSS and JavaScript with asynchronous sorting steps so the bars can update as each algorithm runs.",
+      learned: "Learned how to animate sorting algorithms step by step, handle cancellation during asynchronous work, and make the visualizer responsive and accessible.",
+      differently: "I would continue improving the visual explanations and add more sorting algorithms.",
+      screenshots: []
+    },
+    {
+      id: "sewpay",
+      title: "SewPay",
+      summary: "A USDC invoice app on the Arc blockchain for tailors. The tailor creates an invoice and shares a pay link, the customer pays onchain, and the invoice shows Paid with a receipt.",
+      status: "Live",
+      award: "Won Track 2, Arc Prompt Battle",
+      tech: ["JavaScript", "TypeScript", "React", "Arc", "USDC", "Web3"],
+      liveUrl: "https://arc-studio-0929761f0b84412eb486c91c.vercel.app",
+      githubUrl: "https://github.com/Acedigitals/sewpay-arc-confluence2.0",
+      problem: "",
+      built: "",
+      decisions: "",
+      learned: "",
+      differently: "",
+      caseStudySections: [
+        { heading: "The problem", body: "Tailors can spend time chasing payments and may have no clear proof of who paid." },
+        { heading: "Who it's for", body: "A tailor in Ogbomoso and her customers." },
+        { heading: "What I built", body: "SewPay supports invoices, a shareable pay link with a QR code and WhatsApp sharing, USDC payment on Arc, a Paid receipt, an Insights dashboard, a live Naira rate, and Yoruba and English support." },
+        { heading: "How it works", body: "The tailor creates an invoice and shares it. The customer opens the link and pays. The app confirms the payment onchain, then the invoice changes to Paid." },
+        { heading: "Challenges and fixes", body: "I worked through Arc's minimum gas fee, wallets that label USDC gas as \"ETH\", link previews, and text getting cut off on mobile." },
+        { heading: "Result", body: "SewPay won Track 2 at the Arc Prompt Battle." },
+        { heading: "How I built it", body: "I built the app in Arc Studio from my prompts, then tested, debugged and deployed it myself." },
+        { heading: "Next steps", body: "Add permanent invoice storage and payment reminders." }
+      ],
+      screenshots: [
+        { src: "assets/images/sewpay/dashboard.png", alt: "SewPay tailor dashboard showing invoices and payment status.", width: 1132, height: 1360 },
+        { src: "assets/images/sewpay/pay-page.png", alt: "SewPay customer payment page with invoice details and USDC payment option.", width: 1018, height: 1318 },
+        { src: "assets/images/sewpay/receipt.png", alt: "SewPay payment receipt confirming an invoice was paid.", width: 1048, height: 1424 },
+        { src: "assets/images/sewpay/insights-kpis.png", alt: "SewPay Insights dashboard with key performance indicators.", width: 1156, height: 1194 },
+        { src: "assets/images/sewpay/insights-charts.png", alt: "SewPay Insights dashboard showing invoice and payment charts.", width: 1088, height: 1360 }
+      ]
+    },
     /*
     {
       id: "my-project",
