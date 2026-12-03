@@ -8,29 +8,25 @@ window.portfolioData = {
     { date: "September 2026", text: "Started software development, joined DSA 2.0" },
     { date: "October 2026", text: "Joined TS Academy (runs until March 2027)" },
     { date: "November 2026", text: "Shipped Daily Task Checker" },
-    { date: "Today", text: "Learning in public and building my first projects" },
-    { date: "Next", text: "Write the Daily Task Checker case study and start my next project" }
+    { date: "November 2026", text: "Shipped Sorting Visualizer" },
+    { date: "November 2026", text: "Built SewPay, a USDC invoice app on Arc, and won Track 2 at the Arc Prompt Battle" },
+    { date: "Today", text: "Building an event-ticketing REST API in DSA 2.0 and learning full-stack development with DSA 2.0 and TS Academy" },
+    { date: "Next", text: "Finish the event-ticketing API, write case studies for my projects, and keep building with React" }
   ],
   skills: [
-    { name: "JavaScript" },
-    { name: "HTML" },
-    { name: "CSS" },
-    { name: "Git and GitHub" },
-    { name: "localStorage" },
-    { name: "Service Worker API" },
-    { name: "Web App Manifest" },
-    { name: "Node.js" },
-    { name: "SQLite" },
-    { name: "REST API design" },
-    { name: "Automated testing" },
-    { name: "OpenAPI" },
-    { name: "Data structures and algorithms", status: "learning" }
+    { group: "Languages", items: ["JavaScript", "HTML", "CSS"] },
+    { group: "Backend and data", items: ["Node.js", "SQLite", "REST API design"] },
+    { group: "Browser and PWA", items: ["localStorage", "Service Worker and Cache API", "Web App Manifest"] },
+    { group: "Tools and practice", items: ["Git and GitHub", "Automated testing", "Deploying on Vercel"] },
+    { group: "Learning", items: ["Full-stack development", "React (just started)"] }
   ],
   learningLog: [
-    { date: "September 2026", title: "Started DSA 2.0", note: "Beginning a focused study of data structures and algorithms." },
+    { date: "September 2026", title: "Started DSA 2.0", note: "Beginning a focused study of full-stack software development." },
     { date: "October 2026", title: "Joined TS Academy", note: "Starting a structured learning program and documenting the journey." },
     { date: "November 2026", title: "Shipped Daily Task Checker", note: "An offline-capable installable task app." },
-    { date: "November 2026", title: "Built the event ticketing API", note: "Core API, mock payments, SQLite persistence in progress." }
+    { date: "November 2026", title: "Building the event ticketing API (in progress)", note: "Core API, mock payments, SQLite persistence in progress." },
+    { date: "November 2026", title: "Shipped Sorting Visualizer", note: "Built a visualizer for Bubble, Selection and Insertion sort." },
+    { date: "November 2026", title: "Built SewPay", note: "Created a USDC invoice app on Arc and won Track 2 at the Arc Prompt Battle." }
   ],
   social: {
     x: "https://x.com/AceTheSchema",
@@ -59,6 +55,15 @@ window.portfolioData = {
       decisions: "Used plain HTML, CSS, and JavaScript with localStorage instead of a backend. Used local calendar dates for daily resets, visibility checks for mobile background behavior, stable task IDs, and a network-first service-worker strategy for safer updates.",
       learned: "Learned DOM manipulation, arrays of objects, event listeners, rendering functions, localStorage, date and timezone handling, responsive CSS, accessibility, service workers, offline caching, and PWA installation.",
       differently: "Add backend synchronization, task editing, data export and import, custom accessible dialogs, automated browser tests, and potentially a more structured cache-versioning strategy.",
+      cover: {
+        type: "image",
+        image: {
+          src: "assets/daily-task-checker-cover.webp",
+          alt: "Daily Task Checker app interface shown in a promotional cover.",
+          width: 1229,
+          height: 768
+        }
+      },
       screenshots: ["assets/task_manager_1.jpg", "assets/task_manager_2.jpg"]
     },
     {
@@ -74,6 +79,15 @@ window.portfolioData = {
       decisions: "Used plain HTML, CSS and JavaScript with asynchronous sorting steps so the bars can update as each algorithm runs.",
       learned: "Learned how to animate sorting algorithms step by step, handle cancellation during asynchronous work, and make the visualizer responsive and accessible.",
       differently: "I would continue improving the visual explanations and add more sorting algorithms.",
+      cover: {
+        type: "image",
+        image: {
+          src: "assets/sorting-visualizer-cover.webp",
+          alt: "Sorting Visualizer app interface with controls for running sorting algorithms.",
+          width: 1229,
+          height: 768
+        }
+      },
       screenshots: []
     },
     {
@@ -82,9 +96,18 @@ window.portfolioData = {
       summary: "A USDC invoice app on the Arc blockchain for tailors. The tailor creates an invoice and shares a pay link, the customer pays onchain, and the invoice shows Paid with a receipt.",
       status: "Live",
       award: "Won Track 2, Arc Prompt Battle",
-      tech: ["JavaScript", "TypeScript", "React", "Arc", "USDC", "Web3"],
+      tech: ["JavaScript", "TypeScript", "React", "Arc", "USDC", "Web3", "Built with Arc Studio"],
       liveUrl: "https://arc-studio-0929761f0b84412eb486c91c.vercel.app",
       githubUrl: "https://github.com/Acedigitals/sewpay-arc-confluence2.0",
+      cover: {
+        type: "image",
+        image: {
+          src: "assets/sewpay-cover.webp",
+          alt: "SewPay invoice dashboard, customer payment page, and paid receipt.",
+          width: 1229,
+          height: 768
+        }
+      },
       problem: "",
       built: "",
       decisions: "",
@@ -117,6 +140,7 @@ window.portfolioData = {
       tech: ["JavaScript", "HTML", "CSS"],
       liveUrl: "",
       githubUrl: "",
+      cover: null,
       problem: "The problem this project addresses.",
       built: "What I built and how it works.",
       decisions: "The key technical decisions I made.",
@@ -133,6 +157,15 @@ window.portfolioData = {
       tech: ["Node.js", "SQLite", "REST API", "node:test", "OpenAPI"],
       liveUrl: "",
       githubUrl: "https://github.com/Acedigitals/MY-DSA-PROJECT",
+      cover: {
+        type: "image",
+        image: {
+          src: "assets/event-ticketing-cover.webp",
+          alt: "Event Ticketing System project cover showing its event, booking, and payment features.",
+          width: 1229,
+          height: 768
+        }
+      },
       problem: "",
       built: "",
       decisions: "",

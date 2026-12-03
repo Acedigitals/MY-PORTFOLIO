@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Olawale Isreal Feranmi is a software developer in training sharing his JavaScript learning journey in public.">
+  <meta name="description" content="Olawale Isreal Feranmi is a software developer in training sharing his full-stack development learning journey in public.">
   <meta name="author" content="Olawale Isreal Feranmi">
   <meta property="og:title" content="Olawale Isreal Feranmi | Software developer in training">
   <meta property="og:description" content="Follow Olawale's software development learning journey in public.">
@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://olawale-isreal-feranmi-portfolio-zeta.vercel.app/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Olawale Isreal Feranmi">
-  <meta name="twitter:description" content="A software developer in training learning JavaScript in public.">
+  <meta name="twitter:description" content="A software developer in training learning full-stack development in public.">
   <meta name="twitter:url" content="https://olawale-isreal-feranmi-portfolio-zeta.vercel.app/">
   <meta name="twitter:image" content="https://olawale-isreal-feranmi-portfolio-zeta.vercel.app/assets/og-image.jpg">
   <link rel="canonical" href="https://olawale-isreal-feranmi-portfolio-zeta.vercel.app/">
@@ -35,7 +35,7 @@
       <a class="logo" href="index.html" aria-label="Olawale home">Olawale Isreal Feranmi</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-        <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#follow">Contact</a>
+        <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#log">Learning log</a><a href="#follow">Contact</a>
       </nav>
     </div>
   </header>
@@ -44,59 +44,65 @@
     <!-- Change the introduction and calls to action here. -->
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
+        <div class="photo-frame">
+          <div class="photo-wrap">
+            <img src="assets/profile-photo.jpg" width="1024" height="1280" fetchpriority="high" alt="Portrait of Olawale Isreal Feranmi" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+            <div class="initials-avatar" hidden aria-label="Initials avatar">OF</div>
+          </div>
+        </div>
         <p class="eyebrow">Welcome</p>
         <h1 id="hero-title">Olawale Isreal Feranmi<span class="cursor" aria-hidden="true">_</span></h1>
-        <p class="hero-lede">Software developer in training, based in Nigeria. I build with JavaScript and Node.js and share my progress in public. Recent work: an offline-capable task app and an event-ticketing REST API.</p>
+        <p class="hero-lede">Software developer in training, based in Nigeria. I build with JavaScript and Node.js and share my progress in public. Recent work: SewPay, a USDC invoice app that won Track 2 at the Arc Prompt Battle, and an event-ticketing REST API in progress.</p>
         <p class="availability">Open to internships and entry-level roles</p>
-        <div class="button-row"><a class="button button-primary" href="#projects">View my projects</a><a class="button button-secondary" href="#follow">Get in touch</a><a class="button button-secondary" href="https://x.com/AceTheSchema" target="_blank" rel="noopener noreferrer">Follow on X</a><a class="button button-secondary" href="assets/Olawale-Isreal-Feranmi-CV.pdf" download>Download CV</a></div>
+        <div class="hero-actions"><a class="button button-primary" href="#projects">View my projects</a><div class="hero-secondary-actions"><a class="button button-secondary" href="#follow">Get in touch</a><a class="button button-secondary" href="https://x.com/AceTheSchema" target="_blank" rel="noopener noreferrer">Follow on X</a><a class="button button-secondary" href="assets/Olawale-Isreal-Feranmi-CV.pdf" download>Download CV</a></div></div>
         <div class="terminal-window hero-terminal" aria-label="Introduction terminal">
           <div class="window-bar"><span></span><span></span><span></span><span class="window-label">introduction</span></div>
-          <div class="terminal-body"><p><span class="prompt">$</span> <span class="typing-line">who am I</span> -&gt; Olawale Isreal Feranmi</p><p><span class="prompt">$</span> role -&gt; Software Developer in training</p><p><span class="prompt">$</span> now -&gt; Learning JavaScript, data structures and algorithms</p></div>
-        </div>
-      </div>
-      <div class="photo-frame">
-        <div class="photo-wrap">
-          <img src="assets/profile-photo.jpg" width="1024" height="1280" fetchpriority="high" alt="Portrait of Olawale Isreal Feranmi" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-          <div class="initials-avatar" hidden aria-label="Initials avatar">OF</div>
+          <div class="terminal-body"><p><span class="prompt">$</span> <span class="typing-line">who am I</span> -&gt; Olawale Isreal Feranmi</p><p><span class="prompt">$</span> role -&gt; Software Developer in training</p><p><span class="prompt">$</span> now -&gt; Learning full-stack development (DSA 2.0 and TS Academy)</p></div>
         </div>
       </div>
     </section>
 
     <div class="container">
+      <!-- Add projects in js/data.js; the grid fills automatically. -->
+      <section id="projects" class="editor-section" aria-labelledby="projects-title">
+        <div class="section-heading section-heading-with-actions"><div><span class="file-tab">projects/</span><h2 id="projects-title">My projects</h2></div><div id="project-filters" class="filters" aria-label="Filter projects" hidden></div></div>
+        <div id="projects-grid" class="projects-grid">
+          <article class="project-card"><div class="project-card-top"><span class="status-badge">Live</span><span class="project-index">01</span></div><div class="project-cover"><img class="project-cover-image" src="assets/daily-task-checker-cover.webp" width="1229" height="768" loading="lazy" alt="Daily Task Checker app interface shown in a promotional cover."></div><h3>Daily Task Checker</h3><p>A browser-based daily task checker for managing, completing, reordering, and saving personal daily tasks.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span><span>Service Worker API</span><span>Web App Manifest</span></div><div class="project-actions"><a class="button button-primary" href="https://daily-task-checker-app.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-secondary" href="https://github.com/Acedigitals/Daily-Task-Checker-App" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="case-link" href="project.html?id=daily-task-checker">Read case study <span aria-hidden="true">-&gt;</span></a></article>
+          <article class="project-card"><div class="project-card-top"><span class="status-badge">Live</span><span class="project-index">02</span></div><div class="project-cover"><img class="project-cover-image" src="assets/sorting-visualizer-cover.webp" width="1229" height="768" loading="lazy" alt="Sorting Visualizer app interface with controls for running sorting algorithms."></div><h3>Sorting Visualizer</h3><p>An interactive visualizer that animates Bubble, Selection and Insertion sort step by step.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-actions"><a class="button button-primary" href="https://sorting-visualizer-app-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-secondary" href="https://github.com/Acedigitals/sorting-visualizer" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="case-link" href="project.html?id=sorting-visualizer">Read case study <span aria-hidden="true">-&gt;</span></a></article>
+          <article class="project-card"><div class="project-card-top"><span class="status-badge">Live</span><span class="project-index">03</span></div><div class="project-cover"><img class="project-cover-image" src="assets/sewpay-cover.webp" width="1229" height="768" loading="lazy" alt="SewPay invoice dashboard, customer payment page, and paid receipt."><span class="project-award-badge">Won Track 2, Arc Prompt Battle</span></div><h3>SewPay</h3><p>A USDC invoice app on the Arc blockchain for tailors. The tailor creates an invoice and shares a pay link, the customer pays onchain, and the invoice shows Paid with a receipt.</p><div class="tags"><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Arc</span><span>USDC</span><span>Web3</span><span>Built with Arc Studio</span></div><div class="project-actions"><a class="button button-primary" href="https://arc-studio-0929761f0b84412eb486c91c.vercel.app" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-secondary" href="https://github.com/Acedigitals/sewpay-arc-confluence2.0" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="case-link" href="project.html?id=sewpay">Read case study <span aria-hidden="true">-&gt;</span></a></article>
+          <article class="project-card"><div class="project-card-top"><span class="status-badge">In progress</span><span class="project-index">04</span></div><div class="project-cover"><img class="project-cover-image" src="assets/event-ticketing-cover.webp" width="1229" height="768" loading="lazy" alt="Event Ticketing System project cover showing its event, booking, and payment features."></div><h3>Event Ticketing System</h3><p>A Node.js REST API for creating and publishing events, searching, booking tickets, mock payments and cancelling unpaid bookings, with SQLite persistence and 26 automated tests.</p><div class="tags"><span>Node.js</span><span>SQLite</span><span>REST API</span><span>node:test</span><span>OpenAPI</span></div><div class="project-actions"><a class="button button-secondary" href="https://github.com/Acedigitals/MY-DSA-PROJECT" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="case-link" href="project.html?id=event-ticketing-system">Read case study <span aria-hidden="true">-&gt;</span></a></article>
+        </div>
+      </section>
+
       <!-- Change the about copy and primary language here. -->
       <section id="about" class="editor-section about-section" aria-labelledby="about-title">
         <div class="section-heading"><span class="file-tab">about.js</span><h2 id="about-title">About me</h2></div>
         <div class="content-card line-card"><div class="line-gutter" aria-hidden="true">01<br>02<br>03</div><div><p class="about-line">I am learning software development in public from Nigeria, with JavaScript as my main language. This site is where I share the honest progress: what I study, what I build, and what I understand next.</p><p class="about-line">My approach is simple: learn, build, document. I am working toward internships, entry-level roles, and collaborations where I can keep growing with other people who enjoy making things.</p><p class="about-line stack-line"><strong>Main language:</strong> JavaScript</p></div></div>
       </section>
 
-      <!-- Change milestone wording in js/data.js and the panel heading here. -->
-      <section id="journey" class="editor-section" aria-labelledby="journey-title">
-        <div class="section-heading"><span class="file-tab">journey.md</span><h2 id="journey-title">My learning journey</h2></div>
-        <div class="timeline" id="timeline"><article class="timeline-item"><span class="timeline-date">September 2026</span><p>Started software development, joined DSA 2.0</p></article><article class="timeline-item"><span class="timeline-date">October 2026</span><p>Joined TS Academy (runs until March 2027)</p></article><article class="timeline-item"><span class="timeline-date">November 2026</span><p>Shipped Daily Task Checker</p></article><article class="timeline-item"><span class="timeline-date">Today</span><p>Learning in public and building my first projects</p></article><article class="timeline-item"><span class="timeline-date">Next</span><p>Write the Daily Task Checker case study and start my next project</p></article></div>
-        <div class="learning-panel"><div class="panel-heading"><span>Currently learning</span><span class="status-dot">In progress</span></div><div id="program-progress" class="progress-list"><div class="progress-item"><div class="progress-label"><strong>DSA 2.0</strong><span>55% complete, 53 days left</span></div><div class="progress-track" role="progressbar" aria-label="DSA 2.0 progress" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><span style="width:55%"></span></div></div><div class="progress-item"><div class="progress-label"><strong>TS Academy</strong><span>5% complete, 143 days left</span></div><div class="progress-track" role="progressbar" aria-label="TS Academy progress" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100"><span style="width:5%"></span></div></div></div></div>
-      </section>
-
       <!-- Change the skills list in js/data.js. -->
       <section id="skills" class="editor-section skills-section" aria-labelledby="skills-title">
         <div class="section-heading"><span class="file-tab">skills.json</span><h2 id="skills-title">Skills</h2></div>
-        <div class="content-card"><ul id="skills-list" class="skills-list"><li><span>JavaScript</span></li><li><span>HTML</span></li><li><span>CSS</span></li><li><span>Git and GitHub</span></li><li><span>localStorage</span></li><li><span>Service Worker API</span></li><li><span>Web App Manifest</span></li><li><span>Data structures and algorithms</span><small>learning</small></li></ul></div>
+        <div id="skills-list" class="content-card skills-groups">
+          <section class="skill-group"><h3>Languages</h3><div class="skill-chips"><span>JavaScript</span><span>HTML</span><span>CSS</span></div></section>
+          <section class="skill-group"><h3>Backend and data</h3><div class="skill-chips"><span>Node.js</span><span>SQLite</span><span>REST API design</span></div></section>
+          <section class="skill-group"><h3>Browser and PWA</h3><div class="skill-chips"><span>localStorage</span><span>Service Worker and Cache API</span><span>Web App Manifest</span></div></section>
+          <section class="skill-group"><h3>Tools and practice</h3><div class="skill-chips"><span>Git and GitHub</span><span>Automated testing</span><span>Deploying on Vercel</span></div></section>
+          <section class="skill-group"><h3>Learning</h3><div class="skill-chips"><span>Full-stack development</span><span>React (just started)</span></div></section>
+        </div>
+      </section>
+
+      <!-- Change milestone wording in js/data.js and the panel heading here. -->
+      <section id="journey" class="editor-section" aria-labelledby="journey-title">
+        <div class="section-heading"><span class="file-tab">journey.md</span><h2 id="journey-title">My learning journey</h2></div>
+        <div class="timeline" id="timeline"><article class="timeline-item"><span class="timeline-date">September 2026</span><p>Started software development, joined DSA 2.0</p></article><article class="timeline-item"><span class="timeline-date">October 2026</span><p>Joined TS Academy (runs until March 2027)</p></article><article class="timeline-item"><span class="timeline-date">November 2026</span><p>Shipped Daily Task Checker</p></article><article class="timeline-item"><span class="timeline-date">November 2026</span><p>Shipped Sorting Visualizer</p></article><article class="timeline-item"><span class="timeline-date">November 2026</span><p>Built SewPay, a USDC invoice app on Arc, and won Track 2 at the Arc Prompt Battle</p></article><article class="timeline-item"><span class="timeline-date">Today</span><p>Building an event-ticketing REST API in DSA 2.0 and learning full-stack development with DSA 2.0 and TS Academy</p></article><article class="timeline-item"><span class="timeline-date">Next</span><p>Finish the event-ticketing API, write case studies for my projects, and keep building with React</p></article></div>
+        <div class="learning-panel"><div class="panel-heading"><span>Currently learning</span><span class="status-dot">In progress</span></div><div id="program-progress" class="progress-list"><div class="progress-item"><div class="progress-label"><strong>DSA 2.0</strong><span>76% complete, 30 days left</span></div><div class="progress-track" role="progressbar" aria-label="DSA 2.0 progress" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"><span style="width:76%"></span></div></div><div class="progress-item"><div class="progress-label"><strong>TS Academy</strong><span>21% complete, 120 days left</span></div><div class="progress-track" role="progressbar" aria-label="TS Academy progress" aria-valuenow="21" aria-valuemin="0" aria-valuemax="100"><span style="width:21%"></span></div></div></div></div>
       </section>
 
       <!-- Change learning entries in js/data.js. -->
       <section id="log" class="editor-section" aria-labelledby="log-title">
         <div class="section-heading"><span class="file-tab">log.txt</span><h2 id="log-title">Learning log</h2></div>
-        <div id="learning-log" class="log-list"><article class="log-entry"><time>November 2026</time><div><h3>Built the event ticketing API</h3><p>Core API, mock payments, SQLite persistence in progress.</p></div></article><article class="log-entry"><time>November 2026</time><div><h3>Shipped Daily Task Checker</h3><p>An offline-capable installable task app.</p></div></article><article class="log-entry"><time>October 2026</time><div><h3>Joined TS Academy</h3><p>Starting a structured learning program and documenting the journey.</p></div></article><article class="log-entry"><time>September 2026</time><div><h3>Started DSA 2.0</h3><p>Beginning a focused study of data structures and algorithms.</p></div></article></div><button id="log-more" class="text-button" type="button" hidden>Show more</button>
-      </section>
-
-      <!-- Add projects in js/data.js; the grid fills automatically. -->
-      <section id="projects" class="editor-section" aria-labelledby="projects-title">
-        <div class="section-heading section-heading-with-actions"><div><span class="file-tab">projects/</span><h2 id="projects-title">My projects</h2></div><div id="project-filters" class="filters" aria-label="Filter projects" hidden></div></div>
-        <div id="projects-grid" class="projects-grid">
-          <article class="project-card"><div class="project-card-top"><span class="status-badge">Live</span><span class="project-index">01</span></div><img class="project-image" src="assets/task_manager_1.jpg" width="576" height="1280" loading="lazy" alt="Daily Task Checker project screenshot"><h3>Daily Task Checker</h3><p>A browser-based daily task checker for managing, completing, reordering, and saving personal daily tasks.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span><span>Service Worker API</span><span>Web App Manifest</span></div><div class="project-actions"><a class="button button-primary" href="https://daily-task-checker-app.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-secondary" href="https://github.com/Acedigitals/Daily-Task-Checker-App" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="case-link" href="project.html?id=daily-task-checker">Read case study <span aria-hidden="true">-&gt;</span></a></article>
-          <article class="project-card"><div class="project-card-top"><span class="status-badge">Live</span><span class="project-index">02</span></div><h3>Sorting Visualizer</h3><p>An interactive visualizer that animates Bubble, Selection and Insertion sort step by step.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-actions"><a class="button button-primary" href="https://sorting-visualizer-app-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-secondary" href="https://github.com/Acedigitals/sorting-visualizer" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="case-link" href="project.html?id=sorting-visualizer">Read case study <span aria-hidden="true">-&gt;</span></a></article>
-          <article class="project-card"><div class="project-card-top"><span class="status-badge">Live</span><span class="project-index">03</span></div><p><span class="status-badge">Won Track 2, Arc Prompt Battle</span></p><img class="project-image" src="assets/images/sewpay/dashboard.png" width="1132" height="1360" loading="lazy" alt="SewPay tailor dashboard showing invoices and payment status."><h3>SewPay</h3><p>A USDC invoice app on the Arc blockchain for tailors. The tailor creates an invoice and shares a pay link, the customer pays onchain, and the invoice shows Paid with a receipt.</p><div class="tags"><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Arc</span><span>USDC</span><span>Web3</span></div><div class="project-actions"><a class="button button-primary" href="https://arc-studio-0929761f0b84412eb486c91c.vercel.app" target="_blank" rel="noopener noreferrer">Live demo</a><a class="button button-secondary" href="https://github.com/Acedigitals/sewpay-arc-confluence2.0" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="case-link" href="project.html?id=sewpay">Read case study <span aria-hidden="true">-&gt;</span></a></article>
-          <article class="project-card"><div class="project-card-top"><span class="status-badge">In progress</span><span class="project-index">04</span></div><h3>Event Ticketing System</h3><p>A Node.js REST API for creating and publishing events, searching, booking tickets, mock payments and cancelling unpaid bookings, with SQLite persistence and 26 automated tests.</p><div class="tags"><span>Node.js</span><span>SQLite</span><span>REST API</span><span>node:test</span><span>OpenAPI</span></div><div class="project-actions"><a class="button button-secondary" href="https://github.com/Acedigitals/MY-DSA-PROJECT" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="case-link" href="project.html?id=event-ticketing-system">Read case study <span aria-hidden="true">-&gt;</span></a></article>
-        </div>
+        <div id="learning-log" class="log-list"><article class="log-entry"><time>November 2026</time><div><h3>Built SewPay</h3><p>Created a USDC invoice app on Arc and won Track 2 at the Arc Prompt Battle.</p></div></article><article class="log-entry"><time>November 2026</time><div><h3>Shipped Sorting Visualizer</h3><p>Built a visualizer for Bubble, Selection and Insertion sort.</p></div></article><article class="log-entry"><time>November 2026</time><div><h3>Building the event ticketing API (in progress)</h3><p>Core API, mock payments, SQLite persistence in progress.</p></div></article><article class="log-entry"><time>November 2026</time><div><h3>Shipped Daily Task Checker</h3><p>An offline-capable installable task app.</p></div></article><article class="log-entry"><time>October 2026</time><div><h3>Joined TS Academy</h3><p>Starting a structured learning program and documenting the journey.</p></div></article><article class="log-entry"><time>September 2026</time><div><h3>Started DSA 2.0</h3><p>Beginning a focused study of full-stack software development.</p></div></article></div><button id="log-more" class="text-button" type="button" hidden>Show more</button>
       </section>
 
       <!-- Change social links and the invitation copy in js/data.js. -->

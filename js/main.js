@@ -6,7 +6,20 @@
   function renderScreenshot(screenshot, title, isCard = false) {
     const image = typeof screenshot === "string" ? { src: screenshot } : screenshot;
     const alt = image.alt || `${title}${isCard ? " project" : ""} screenshot`;
-    return `<img${isCard ? ' class="project-image"' : ""} src="${escapeHtml(image.src)}" width="${image.width || 576}" height="${image.height || 1280}" loading="lazy" alt="${escapeHtml(alt)}">`;
+    return `<img${isCard ? ' class="project-cover-image"' : ""} src="${escapeHtml(image.src)}" width="${image.width || 576}" height="${image.height || 1280}" loading="lazy" alt="${escapeHtml(alt)}">`;
+  }
+  function renderProjectCover(project) {
+    const cover = project.cover || (project.screenshots && project.screenshots[0]
+      ? { type: "image", image: project.screenshots[0] }
+      : { type: "editor" });
+    const award = project.award ? `<span class="project-award-badge">${escapeHtml(project.award)}</span>` : "";
+    if (cover.type === "image") {
+      return `<div class="project-cover">${renderScreenshot(cover.image, project.title, true)}${award}</div>`;
+    }
+    if (cover.type === "terminal") {
+      return `<div class="project-cover project-cover-terminal" role="img" aria-label="${escapeHtml(project.title)} terminal-style placeholder"><span class="cover-command"><span class="prompt">$</span> node --test</span><strong>${escapeHtml(cover.tests)}</strong><span>${escapeHtml(cover.stack)}</span>${award}</div>`;
+    }
+    return `<div class="project-cover project-cover-editor" role="img" aria-label="${escapeHtml(project.title)} code-editor-style placeholder"><div class="window-bar"><span></span><span></span><span></span><span class="window-label">sorting-visualizer.js</span></div><div class="cover-code-body"><span class="cover-line-number">01</span><strong>${escapeHtml(project.title)}</strong><span class="cursor" aria-hidden="true">_</span></div>${award}</div>`;
   }
 
   function progress(program) {
@@ -31,7 +44,7 @@
   function renderSkills() {
     const target = $("#skills-list");
     if (!target) return;
-    target.innerHTML = data.skills.map((skill) => `<li><span>${escapeHtml(skill.name)}</span>${skill.status ? `<small>${escapeHtml(skill.status)}</small>` : ""}</li>`).join("");
+    target.innerHTML = data.skills.map((group) => `<section class="skill-group"><h3>${escapeHtml(group.group)}</h3><div class="skill-chips">${group.items.map((skill) => `<span>${escapeHtml(skill)}</span>`).join("")}</div></section>`).join("");
   }
   function renderLog() {
     const target = $("#learning-log");
@@ -58,8 +71,7 @@
     }
     const projects = filter === "All" ? data.projects : data.projects.filter((project) => project.status === filter);
     target.innerHTML = projects.map((project) => {
-      const cover = project.screenshots && project.screenshots[0];
-      return `<article class="project-card"><div class="project-card-top"><span class="status-badge">${escapeHtml(project.status)}</span><span class="project-index">${String(data.projects.indexOf(project) + 1).padStart(2, "0")}</span></div>${project.award ? `<p><span class="status-badge">${escapeHtml(project.award)}</span></p>` : ""}${cover ? renderScreenshot(cover, project.title, true) : ""}<h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.summary)}</p><div class="tags">${project.tech.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div><div class="project-actions">${project.liveUrl ? `<a class="button button-primary" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live demo</a>` : ""}${project.githubUrl ? `<a class="button button-secondary" href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}</div><a class="case-link" href="project.html?id=${encodeURIComponent(project.id)}">Read case study <span aria-hidden="true">-&gt;</span></a></article>`;
+      return `<article class="project-card"><div class="project-card-top"><span class="status-badge">${escapeHtml(project.status)}</span><span class="project-index">${String(data.projects.indexOf(project) + 1).padStart(2, "0")}</span></div>${renderProjectCover(project)}<h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.summary)}</p><div class="tags">${project.tech.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div><div class="project-actions">${project.liveUrl ? `<a class="button button-primary" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live demo</a>` : ""}${project.githubUrl ? `<a class="button button-secondary" href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}</div><a class="case-link" href="project.html?id=${encodeURIComponent(project.id)}">Read case study <span aria-hidden="true">-&gt;</span></a></article>`;
     }).join("");
   }
   function renderSocial() {
