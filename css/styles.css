@@ -483,7 +483,7 @@ main[id], section[id], .case-study { scroll-margin-top: 84px; }
   .log-entry { grid-template-columns: 1fr; gap: 3px; }
   .gallery > div { grid-template-columns: 1fr; }
   .project-main { padding: 50px 0; }
-  .follow-panel { margin-bottom: 24px; }
+  .follow-panel { margin-bottom: 24px; padding: 18px 16px 16px; }
   .contact-form { grid-template-columns: 1fr; gap: 16px; }
   .form-field-wide { grid-column: auto; }
   .project-card { width: 100%; }
@@ -491,6 +491,13 @@ main[id], section[id], .case-study { scroll-margin-top: 84px; }
   .about-section .line-gutter { display: none; }
   .about-section .line-card { display: block; }
   .skills-groups { grid-template-columns: 1fr; gap: 18px; }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .site-nav { gap: 14px; font-size: .88rem; }
+  .site-nav a { white-space: nowrap; }
+  .theme-switcher-desktop { gap: 2px; margin-left: 8px; }
+  .theme-switcher-desktop button { min-width: 36px; padding: 5px; }
 }
 
 @media (max-width: 480px) {
