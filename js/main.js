@@ -1,4 +1,5 @@
 /* Change rendering or interaction behavior here. */
+const WEB3FORMS_ACCESS_KEY = "b39dc2c2-4fb6-4929-bbca-32b2024342d1";
 (() => {
   const data = window.portfolioData;
   const $ = (selector) => document.querySelector(selector);
@@ -161,9 +162,106 @@
     if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", closeOnDesktop);
     else mobileQuery.addListener(closeOnDesktop);
   }
+  function initializeContactForm() {
+    const form = $("#contact-form");
+    if (!form) return;
+    const message = $("#contact-message");
+    const counter = $("#contact-message-count");
+    const status = $("#contact-form-status");
+    const fallback = $("#contact-form-fallback");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const pageLoadedAt = performance.now();
+    const fields = [...form.querySelectorAll("input[name], select[name], textarea[name]")].filter((field) => field.name !== "botcheck");
+    const showError = (field, text) => {
+      const error = $(`#${field.id}-error`);
+      field.setAttribute("aria-invalid", String(Boolean(text)));
+      if (error) error.textContent = text;
+    };
+    const fieldError = (field) => {
+      if (field.required && !field.value.trim()) return "This field is required.";
+      if (field.type === "email" && field.value && !field.validity.valid) return "Enter a valid email address.";
+      if (field.name === "name" && field.value.length > 80) return "Name must be 80 characters or fewer.";
+      if (field.name === "message" && field.value.trim().length < 10) return "Message must be at least 10 characters.";
+      if (field.name === "message" && field.value.length > 1000) return "Message must be 1000 characters or fewer.";
+      return "";
+    };
+    const validate = () => {
+      let firstInvalid = null;
+      fields.forEach((field) => {
+        const error = fieldError(field);
+        showError(field, error);
+        if (error && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) firstInvalid.focus();
+      return !firstInvalid;
+    };
+    message.addEventListener("input", () => {
+      counter.textContent = `${message.value.length} / 1000`;
+      if (message.getAttribute("aria-invalid") === "true") showError(message, fieldError(message));
+    });
+    fields.forEach((field) => field.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true") showError(field, fieldError(field));
+    }));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.textContent = "";
+      fallback.hidden = true;
+      if (!validate()) {
+        status.textContent = "Please correct the highlighted fields.";
+        return;
+      }
+      if (performance.now() - pageLoadedAt < 3000) {
+        status.textContent = "Please wait a few seconds before sending your message.";
+        return;
+      }
+      if (!navigator.onLine) {
+        status.textContent = "You appear to be offline. Your message has not been sent.";
+        fallback.hidden = false;
+        return;
+      }
+      const originalLabel = submitButton.textContent;
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      status.textContent = "Sending...";
+      try {
+        const formData = new FormData(form);
+        const payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: "New message from my portfolio",
+          from_name: "Portfolio contact form",
+          name: formData.get("name"),
+          email: formData.get("email"),
+          what_is_this_about: formData.get("what_is_this_about"),
+          company: formData.get("company"),
+          message: formData.get("message"),
+          botcheck: formData.get("botcheck") || ""
+        };
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "The contact service could not accept your message.");
+        form.reset();
+        counter.textContent = "0 / 1000";
+        fields.forEach((field) => showError(field, ""));
+        status.textContent = "Thanks, your message has been sent. I'll reply soon.";
+      } catch (error) {
+        status.textContent = navigator.onLine
+          ? `Sorry, your message could not be sent. ${error.message}`
+          : "You appear to be offline. Your message has not been sent.";
+        fallback.hidden = false;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalLabel;
+      }
+    });
+  }
   document.addEventListener("DOMContentLoaded", () => {
     initializeTheme();
     initializeMenu();
+    initializeContactForm();
     renderTimeline(); renderProgress(); renderSkills(); renderLog(); renderProjects(); renderSocial(); renderProjectPage();
     const year = $("#current-year"); if (year) year.textContent = new Date().getFullYear();
     const more = $("#log-more"); if (more) more.addEventListener("click", () => { const log = $("#learning-log"); log.dataset.expanded = log.dataset.expanded !== "true"; renderLog(); });

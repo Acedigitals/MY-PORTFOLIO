@@ -141,7 +141,49 @@
         <div class="section-heading"><h2 id="follow-title">Reach out to me</h2></div>
         <p>Follow along as I learn, build, and document software development. I would be happy to connect, hear from you, and explore collaborations.</p>
         <div class="button-row social-links" id="social-links"><a class="button button-secondary" href="https://x.com/AceTheSchema" target="_blank" rel="noopener noreferrer">X</a><a class="button button-secondary" href="https://ng.linkedin.com/in/isreal-olawale-a229403a8" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="button button-secondary" href="https://github.com/Acedigitals" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-        <div class="button-row"><a class="button button-primary" href="mailto:11isrealolawale@gmail.com">Send me an email</a><a class="button button-secondary" href="assets/Olawale-Isreal-Feranmi-CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
+        <div class="button-row"><a id="contact-email-link" class="button button-primary" href="mailto:11isrealolawale@gmail.com">Send me an email</a><a class="button button-secondary" href="assets/Olawale-Isreal-Feranmi-CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="contact-name">Name <span>(required)</span></label>
+            <input id="contact-name" name="name" type="text" maxlength="80" autocomplete="name" required aria-describedby="contact-name-error">
+            <small id="contact-name-error" class="field-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email <span>(required)</span></label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
+            <small id="contact-email-error" class="field-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="contact-topic">What is this about?</label>
+            <select id="contact-topic" name="what_is_this_about">
+              <option value="">Choose a topic (optional)</option>
+              <option value="Internship or job opportunity">Internship or job opportunity</option>
+              <option value="Collaboration">Collaboration</option>
+              <option value="Feedback on a project">Feedback on a project</option>
+              <option value="Other">Other</option>
+            </select>
+            <small id="contact-topic-error" class="field-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="contact-company">Company or organization <span>(optional)</span></label>
+            <input id="contact-company" name="company" type="text" autocomplete="organization">
+            <small id="contact-company-error" class="field-error"></small>
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="contact-message">Message <span>(required)</span></label>
+            <textarea id="contact-message" name="message" rows="6" minlength="10" maxlength="1000" required aria-describedby="contact-message-count contact-message-error"></textarea>
+            <div class="message-meta"><small id="contact-message-error" class="field-error"></small><small id="contact-message-count" class="character-count" aria-live="polite">0 / 1000</small></div>
+          </div>
+          <div class="honeypot-field" aria-hidden="true" hidden>
+            <input type="checkbox" name="botcheck" value="yes" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-submit form-field-wide">
+            <button class="button button-primary" type="submit">Send message</button>
+            <p class="form-privacy">I'll only use your details to reply to you.</p>
+            <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
+            <p id="contact-form-fallback" class="form-fallback" hidden>You can also email me directly: <a href="#contact-email-link">Send me an email</a>.</p>
+          </div>
+        </form>
       </section>
     </div>
   </main>
