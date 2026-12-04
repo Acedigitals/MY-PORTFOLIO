@@ -15,10 +15,26 @@
   <meta name="twitter:description" content="A software developer in training learning full-stack development in public.">
   <meta name="twitter:url" content="https://olawale-isreal-feranmi-portfolio-zeta.vercel.app/">
   <meta name="twitter:image" content="https://olawale-isreal-feranmi-portfolio-zeta.vercel.app/assets/og-image.jpg">
+  <meta name="theme-color" content="#0b0f14">
   <link rel="canonical" href="https://olawale-isreal-feranmi-portfolio-zeta.vercel.app/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    (() => {
+      let preference = "system";
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") preference = saved;
+      } catch {}
+      const light = preference === "light" || (preference === "system" && window.matchMedia("(prefers-color-scheme: light)").matches);
+      const theme = light ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = light ? "#ffffff" : "#0b0f14";
+    })();
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <title>Olawale Isreal Feranmi | Software developer in training</title>
@@ -33,10 +49,25 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html" aria-label="Olawale home">Olawale Isreal Feranmi</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
         <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#log">Learning log</a><a href="#follow">Contact</a>
+        <div class="theme-switcher theme-switcher-menu" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="system" aria-label="System theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>System</span></button>
+          <button type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span></button>
+          <button type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg><span>Dark</span></button>
+        </div>
       </nav>
+      <div class="theme-switcher theme-switcher-mobile" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="system" aria-label="System theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></button>
+        <button type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
+        <button type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg></button>
+      </div>
+      <div class="theme-switcher theme-switcher-desktop" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="system" title="System" aria-label="System theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></button>
+        <button type="button" data-theme-choice="light" title="Light" aria-label="Light theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
+        <button type="button" data-theme-choice="dark" title="Dark" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg></button>
+      </div>
     </div>
   </header>
 
@@ -54,7 +85,7 @@
         <h1 id="hero-title">Olawale Isreal Feranmi<span class="cursor" aria-hidden="true">_</span></h1>
         <p class="hero-lede">Software developer in training, based in Nigeria. I build with JavaScript and Node.js and share my progress in public. Recent work: SewPay, a USDC invoice app that won Track 2 at the Arc Prompt Battle, and an event-ticketing REST API in progress.</p>
         <p class="availability">Open to internships and entry-level roles</p>
-        <div class="hero-actions"><a class="button button-primary" href="#projects">View my projects</a><div class="hero-secondary-actions"><a class="button button-secondary" href="#follow">Get in touch</a><a class="button button-secondary" href="https://x.com/AceTheSchema" target="_blank" rel="noopener noreferrer">Follow on X</a><a class="button button-secondary" href="assets/Olawale-Isreal-Feranmi-CV.pdf" download>Download CV</a></div></div>
+        <div class="hero-actions"><a class="button button-primary" href="#projects">View my projects</a><div class="hero-secondary-actions"><a class="button button-secondary" href="#follow">Get in touch</a><a class="button button-secondary" href="https://x.com/AceTheSchema" target="_blank" rel="noopener noreferrer">Follow on X</a><a class="button button-secondary" href="assets/Olawale-Isreal-Feranmi-CV.pdf" target="_blank" rel="noopener">Download CV</a></div></div>
         <div class="terminal-window hero-terminal" aria-label="Introduction terminal">
           <div class="window-bar"><span></span><span></span><span></span><span class="window-label">introduction</span></div>
           <div class="terminal-body"><p><span class="prompt">$</span> <span class="typing-line">who am I</span> -&gt; Olawale Isreal Feranmi</p><p><span class="prompt">$</span> role -&gt; Software Developer in training</p><p><span class="prompt">$</span> now -&gt; Learning full-stack development (DSA 2.0 and TS Academy)</p></div>
@@ -110,7 +141,7 @@
         <div class="section-heading"><h2 id="follow-title">Reach out to me</h2></div>
         <p>Follow along as I learn, build, and document software development. I would be happy to connect, hear from you, and explore collaborations.</p>
         <div class="button-row social-links" id="social-links"><a class="button button-secondary" href="https://x.com/AceTheSchema" target="_blank" rel="noopener noreferrer">X</a><a class="button button-secondary" href="https://ng.linkedin.com/in/isreal-olawale-a229403a8" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="button button-secondary" href="https://github.com/Acedigitals" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-        <div class="button-row"><a class="button button-primary" href="mailto:11isrealolawale@gmail.com">Send me an email</a><a class="button button-secondary" href="assets/Olawale-Isreal-Feranmi-CV.pdf" download>Download CV</a></div>
+        <div class="button-row"><a class="button button-primary" href="mailto:11isrealolawale@gmail.com">Send me an email</a><a class="button button-secondary" href="assets/Olawale-Isreal-Feranmi-CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
       </section>
     </div>
   </main>

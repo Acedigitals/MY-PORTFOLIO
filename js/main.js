@@ -98,23 +98,75 @@
     const sections = project.caseStudySections || [["Problem", "problem"], ["What I built", "built"], ["Key decisions", "decisions"], ["What I learned", "learned"], ["What I would do differently", "differently"]].map(([heading, key]) => ({ heading, body: project[key] }));
     target.innerHTML = `<article class="case-study"><div class="section-heading"><h1>Project case study</h1></div><div class="case-header"><span class="status-badge">${escapeHtml(project.status)}</span>${project.award ? ` <span class="status-badge">${escapeHtml(project.award)}</span>` : ""}<h1>${escapeHtml(project.title)}</h1><p class="case-summary">${escapeHtml(project.summary)}</p><div class="tags">${project.tech.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div><div class="button-row">${project.liveUrl ? `<a class="button button-primary" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live demo</a>` : ""}${project.githubUrl ? `<a class="button button-secondary" href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}</div></div><div class="case-sections">${sections.map((section) => `<section><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.body)}</p></section>`).join("")}</div>${project.screenshots && project.screenshots.length ? `<section class="gallery"><h2>Screenshots</h2><div>${project.screenshots.map((image) => renderScreenshot(image, project.title)).join("")}</div></section>` : ""}</article>`;
   }
+  function initializeTheme() {
+    const preferenceQuery = window.matchMedia("(prefers-color-scheme: light)");
+    let preference = "system";
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "system" || saved === "light" || saved === "dark") preference = saved;
+    } catch {}
+    const applyTheme = () => {
+      const theme = preference === "system" ? (preferenceQuery.matches ? "light" : "dark") : preference;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+      const meta = $('meta[name="theme-color"]');
+      if (meta) meta.content = theme === "light" ? "#ffffff" : "#0b0f14";
+      document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.themeChoice === preference));
+      });
+    };
+    document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+      button.addEventListener("click", () => {
+        preference = button.dataset.themeChoice;
+        try {
+          localStorage.setItem("theme", preference);
+        } catch {}
+        applyTheme();
+      });
+    });
+    const updateSystemTheme = () => {
+      if (preference === "system") applyTheme();
+    };
+    if (preferenceQuery.addEventListener) preferenceQuery.addEventListener("change", updateSystemTheme);
+    else preferenceQuery.addListener(updateSystemTheme);
+    applyTheme();
+  }
+  function initializeMenu() {
+    const menu = $(".menu-toggle");
+    const nav = $("#site-nav");
+    if (!menu || !nav) return;
+    const setOpen = (open, restoreFocus = false) => {
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      nav.classList.toggle("is-open", open);
+      if (!open && restoreFocus) window.setTimeout(() => menu.focus(), 0);
+    };
+    menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false, true)));
+    document.addEventListener("pointerdown", (event) => {
+      if (menu.getAttribute("aria-expanded") === "true" && !nav.contains(event.target) && !menu.contains(event.target)) setOpen(false, true);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        setOpen(false, true);
+      }
+    });
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
+    const closeOnDesktop = (event) => {
+      if (!event.matches && menu.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        $(".logo").focus();
+      }
+    };
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", closeOnDesktop);
+    else mobileQuery.addListener(closeOnDesktop);
+  }
   document.addEventListener("DOMContentLoaded", () => {
+    initializeTheme();
+    initializeMenu();
     renderTimeline(); renderProgress(); renderSkills(); renderLog(); renderProjects(); renderSocial(); renderProjectPage();
     const year = $("#current-year"); if (year) year.textContent = new Date().getFullYear();
     const more = $("#log-more"); if (more) more.addEventListener("click", () => { const log = $("#learning-log"); log.dataset.expanded = log.dataset.expanded !== "true"; renderLog(); });
     const filters = $("#project-filters"); if (filters) filters.addEventListener("click", (event) => { if (event.target.matches("[data-filter]")) renderProjects(event.target.dataset.filter); });
-    const menu = $(".menu-toggle");
-    const nav = $("#site-nav");
-    if (menu && nav) {
-      menu.addEventListener("click", () => {
-        const open = menu.getAttribute("aria-expanded") === "true";
-        menu.setAttribute("aria-expanded", String(!open));
-        nav.classList.toggle("is-open", !open);
-      });
-      nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-        menu.setAttribute("aria-expanded", "false");
-        nav.classList.remove("is-open");
-      }));
-    }
   });
 })();
